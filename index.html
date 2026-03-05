@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Women's Day Mumu</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial, sans-serif;
+background:linear-gradient(135deg,#ffb6c1,#e6a8ff);
+text-align:center;
+color:white;
+overflow-x:hidden;
+}
+
+h1{
+font-size:45px;
+margin-top:40px;
+}
+
+.subtitle{
+font-size:18px;
+opacity:0.9;
+}
+
+/* floating hearts */
+
+.heart{
+position:fixed;
+bottom:-20px;
+font-size:20px;
+animation:float 8s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0)}
+100%{transform:translateY(-100vh)}
+}
+
+/* panda */
+
+.panda{
+position:fixed;
+bottom:10px;
+left:-100px;
+font-size:40px;
+animation:pandaWalk 15s linear infinite;
+}
+
+@keyframes pandaWalk{
+0%{left:-100px}
+100%{left:110%}
+}
+
+/* buttons */
+
+button{
+padding:12px 20px;
+font-size:16px;
+border:none;
+border-radius:10px;
+margin:10px;
+cursor:pointer;
+background:white;
+color:#ff4da6;
+font-weight:bold;
+}
+
+/* gift boxes */
+
+.gifts{
+margin-top:40px;
+}
+
+.gift{
+display:inline-block;
+background:#ff4da6;
+padding:20px;
+border-radius:15px;
+margin:15px;
+cursor:pointer;
+transition:transform 0.4s;
+}
+
+.gift:hover{
+transform:scale(1.1);
+}
+
+.box{
+display:none;
+background:white;
+color:black;
+padding:20px;
+margin-top:10px;
+border-radius:10px;
+}
+
+.bigQuote{
+font-size:20px;
+line-height:1.6;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Happy Women's Day Mumu 🌷</h1>
+<p class="subtitle">For the strongest and most beautiful woman 💖</p>
+
+<!-- Spotify -->
+<iframe style="border-radius:12px;margin-top:20px"
+src="https://open.spotify.com/embed/track/4nTjkWK590oBDcnIxTr1mI"
+width="300" height="80" frameBorder="0"></iframe>
+
+<br><br>
+
+<h2>Are you the strongest woman? 😼</h2>
+
+<button onclick="yes()">YES 💖</button>
+<button onclick="no()">NO 😾</button>
+
+<div class="gifts">
+
+<div class="gift" onclick="openGift('g1')">
+🎁 Gift 1
+<div id="g1" class="box">
+
+<h3>Magic Mirror</h3>
+
+<p>Mirror mirror on the wall,<br>who is the strongest woman of all?</p>
+
+<button onclick="reveal()">WHO?</button>
+
+<p id="mirrorAnswer"></p>
+
+</div>
+</div>
+
+<div class="gift" onclick="openGift('g2')">
+🎁 Gift 2
+<div id="g2" class="box">
+
+<h3>The Most Beautiful Woman</h3>
+
+<p style="font-size:20px">
+Ikaw ang pinakamagandang babae sa mundo 💖
+</p>
+
+<p>🐼💕🐼</p>
+
+</div>
+</div>
+
+<div class="gift" onclick="openGift('g3')">
+🎁 Gift 3
+<div id="g3" class="box">
+
+<h3>Message</h3>
+
+<p class="bigQuote">
+Women are powerful, brave, and unstoppable.<br><br>
+They carry strength in their hearts,
+kindness in their souls,
+and courage in their dreams.<br><br>
+
+Mumu, never forget how amazing you are.
+You are stronger than you think,
+brighter than the stars,
+and more beautiful than any flower in this world. 🌷
+</p>
+
+</div>
+</div>
+
+</div>
+
+<div class="panda">🐼</div>
+
+<script>
+
+function yes(){
+alert("Of course you are 💖");
+}
+
+function no(){
+alert("HEY! HOW DARE YOU 😾 Mirror says you're the strongest!");
+}
+
+function openGift(id){
+let box=document.getElementById(id);
+box.style.display="block";
+}
+
+function reveal(){
+document.getElementById("mirrorAnswer").innerHTML="✨ It's YOU ✨";
+}
+
+/* floating hearts */
+
+setInterval(()=>{
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="💖";
+heart.style.left=Math.random()*100+"vw";
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),8000);
+
+},600);
+
+</script>
+
+</body>
+</html>
